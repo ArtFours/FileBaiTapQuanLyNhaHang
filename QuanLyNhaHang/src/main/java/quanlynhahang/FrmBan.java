@@ -69,7 +69,7 @@ public class FrmBan extends JFrame {
         pnlDuoi.add(pnlForm, BorderLayout.CENTER);
         pnlDuoi.add(pnlNut, BorderLayout.SOUTH);
 
-        table.setDefaultEditor(Object.class, null);   // không cho sửa trực tiếp trên bảng
+        table.setDefaultEditor(Object.class, null); 
         add(pnlTim, BorderLayout.NORTH);
         add(new JScrollPane(table), BorderLayout.CENTER);
         add(pnlDuoi, BorderLayout.SOUTH);
@@ -81,14 +81,13 @@ public class FrmBan extends JFrame {
         btnSua.addActionListener(e -> sua());
         btnXoa.addActionListener(e -> xoa());
         btnLamMoi.addActionListener(e -> lamMoi());
-        // Bấm vào một dòng trong bảng -> đưa dữ liệu lên form
         table.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) hienThiLenForm();
         });
     }
 
     private void taiDuLieu(String tuKhoa) {
-        model.setRowCount(0);   // xóa hết dòng cũ
+        model.setRowCount(0); 
         String sql = "SELECT RTRIM(MaBan), TenBan, KhuVuc, SoGhe, TrangThai FROM BAN "
                 + "WHERE MaBan LIKE ? OR TenBan LIKE ? OR KhuVuc LIKE ? ORDER BY MaBan";
         try (Connection con = DBConnection.getConnection();
