@@ -1,0 +1,1 @@
+Các Thầy Cô tải File về hãy giúp e đưa 2 tệp .gitinore và pom.xml vào File QuanLyNhaHang để chạy giúp e trên apache netbean ạ, e cảm ơn
